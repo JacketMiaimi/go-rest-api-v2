@@ -1,0 +1,19 @@
+# version: '3.8'
+
+services:
+  api: # сервис для апишки
+    build: # как собрать образ для api
+      context: . # текущая папка, где лежит докер файл
+      dockerfile: Dockerfile # папка и инструкциями 
+    ports: 
+      - "8080:8080"
+    container_name: my-go-docker
+    environment:
+      - DATABASE_URL=file:/app/storage/storage.db
+    # volumes:
+    #   - .:/app # монтируем локальную папку в контейнер
+    # depends_on: # здесь указываем зависисоти вместе нашими сервисами 
+    #   db: # наш сервес db запускается раньше api 
+    #     condition: service_healthy
+    # restart: on-failure 
+  

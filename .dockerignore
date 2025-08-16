@@ -1,0 +1,6 @@
+main
+storage/*.db
+*.log
+.git
+.vscode
+.idea
